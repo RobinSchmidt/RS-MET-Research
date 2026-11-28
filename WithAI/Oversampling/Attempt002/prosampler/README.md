@@ -1,6 +1,6 @@
 # prosampler (Perfect Reconstruction OverSampler)
 
-Design of FIR up/down-sampling filter pairs for **perfect-reconstruction oversampling**. Consider the following signal processing pipeline:
+Python library for the design of FIR up/down-sampling filter pairs for **perfect-reconstruction oversampling**. To understand the purpose, consider the following signal processing pipeline:
 
 ```
 input -> zero-stuff by L -> filter by u -> nonlinear processing -> filter by d -> keep every L-th sample -> output

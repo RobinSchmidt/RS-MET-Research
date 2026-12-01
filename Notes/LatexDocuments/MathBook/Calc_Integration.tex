@@ -13,7 +13,9 @@ In this notation, the $\int$ symbol is called the integral sign and it is meant 
 % maybe use \xi_i instead of x_i. That's common in math books
 
 \medskip
-The given description is not quite Riemann's exact definition, but it's close enough to capture the idea. Riemann does not require the intervals to be equally sized but only demands that the largest of them should shrink to a width of zero as $n$ approaches infinity. He also additionally demands that it should not matter, where exactly inside the $i$th interval we pick $x_i$ to be. It could be at the left or right boundary, right in the middle, at the lowest or highest point\footnote{More strictly speaking, one would use the infimum and supremum for the lowest and highest $y$-value within the subinterval - but you may ignore that technical detail.} or whereever. The Riemann integral is only defined if it doesn't matter, i.e. if the above limit will always give the same result. If that isn't the case, the function is not considered to be Riemann-integrable. For continuous functions, it will always be the case, though.
+The given description is not quite Riemann's exact definition, but it's close enough to capture the idea. Riemann does not require the intervals to be equally sized but only demands that the largest of them should shrink to a width of zero as $n$ approaches infinity. He also additionally demands that it should not matter, where exactly inside the $i$th interval we pick $x_i$ to be. It could be at the left or right boundary, right in the middle, at the lowest or highest point\footnote{More strictly speaking, one would use the infimum and supremum for the lowest and highest $y$-value within the subinterval - but you may ignore that technical detail.} or whereever. The Riemann integral is only defined if it doesn't matter, i.e. if the above limit will always give the same result. If that isn't the case, the function is not considered to be Riemann-integrable. For continuous functions, it will always be the case, though. It even still works if the function has finitely many jump discontinuities within the interval $[a,b]$ [VERIFY]. So, for the great majority of functions that we usually encounter in practice, the Riemann integral will be good enough\footnote{Sure enough, mathematicians have contrived some functions where the Riemann integral doesn't work anymore. In that case, a more powerful definition known as the Lebesgue integral may come to the rescue. More on that later.}. 
+
+% ToDo: Maybe mention that we don't even need continuity. We may allow for finitely many jump discontinuities inside the interval $[a,b]$ as well (verify!)
 
 % Your Calc Teacher SPARED YOU: Here's the REAL Definition of the Integral
 % https://www.youtube.com/watch?v=cIqcGM_MTTg
@@ -503,6 +505,9 @@ In equation (\ref{Eq:InclusionExclusion}) on page \pageref{Eq:InclusionExclusion
 It's the exact same formula just with the cardinality function $|\ldots|$ replaced by the measure function $\mu(\ldots)$. It's interesting to note that both cardinalities and measures are ways to quantify the sizes of sets and for both of these ways, we have such inclusion-exclusion principles.
 
 % See "Harmonic Analysis..." by Chirikijan/Kyatkin (extended and updated Edition) pg. 770
+
+% Q: Can the inclusion-exclusion principle be seen as a generalization of the formula that defines a measure above that works also for subsets that are not necessarily mutually disjoint? But here we have a finite upper bound whereas in the defintion of the measure, we also allow for infinite unions and sums, so the formula is more general in the sense that it allows non-disjoint sets but less general in the sense that it doesn't allow infinite unions. Maybe in certain special cases (i.e. when the sum converges absolutely), we actually can replace the finite n and \infty in the inclusion-exclusion principle. See explanations about the inclusion-exclusion principle for cardinalities why we need to be careful with that. It has to do with Riemann's reordering theorem.
+
 
 
 \subsubsection{The Lesbesgue Measure}

@@ -244,6 +244,10 @@ We have established that the set of real numbers forms an ordered, Dedekind-comp
 % Explain how we can express rotations by complex numbers in two ways:
 % Using a = \e^{\i \varphi}  or using b = i^{something} as multiplier. The first way is the way usually seen in textbooks but I think, raising the imaginary unit i to some power is easier to understand. Multiplication by i = i^1 itself is rotation by 90°, i^2 = -1 rotates by 180°, i^3 = -i by 270° and i^4 = 1 by 360°. So the "something" in the exponent should be  the number of desired full-circle rotations times 4: something = 4 * numRotations  where this "numRotations" variable can also take arbitrary real valued values. Using 1/8 would rotate by 45°, for example - one eighth of a full circle. It would use b = i^{4/8} = i^{1/2} = \sqrt(i). To rotate by 40°, we would use 1/9 because 360/9 = 40. Maybe take the example 360/18 = 20. 
 
+% Maybe we can motivate complex numbers as operations between vectors. We want to be able to scale/stretch by arbitrary amounts and to rotate by arbitrary angles. Maybe first consider a 90° rotaion. It sends (x,y) to (-y,x). The ask what a 45° rotation must look like. Then ask about arbitrary rotations. Maybe it makes sense to introduce the r * (cos(phi) + i sin(phi)) form in this context? But maybe with an intermediate step through (scaled) rotation matrices and then recognizing their special structure that gives them really only 2 degrees of freedom such that we can put this information into a 2D vector?
+
+% Nobody Explains Complex Numbers Like This
+% https://www.youtube.com/watch?v=Sj-isL5aWwQ
 
 % Complex Numbers in Quantum Mechanics
 % https://www.youtube.com/watch?v=qtIsYbYdzCI
@@ -314,11 +318,13 @@ We have established that the set of real numbers forms an ordered, Dedekind-comp
 % -https://physics.stackexchange.com/questions/32422/qm-without-complex-numbers
 % -https://arxiv.org/abs/2205.01262
 
-
 % Why You Can't Distinguish Between i and -i
 % https://www.youtube.com/watch?v=mtx5zLrlZrg
 % -Taking the complex conjugate makes no structural difference. We have
 %  (z + w)' = z' + w'   and   (z * w)' = z' * w'    ...where ' means "conjugate" here
+
+% The 7 Levels of Euler's Identity
+% https://www.youtube.com/watch?v=C3cE6htX7Zs
 
 \subsubsection{Solving Equations, revisited}
 ....ToDo: explain fundamental theorem of algebra....

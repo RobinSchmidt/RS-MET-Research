@@ -385,7 +385,7 @@ Now we want to define what is means to apply a function such as the exponential 
 % log: find a matrix B such that e^B = A
 % explain hwo diagonalization can help so evaluate functions
 
-% How can the sqrt be computed? Will Newton iteration work
+% How can the sqrt be computed? Will Newton iteration work?
 
 % Matrix exponential:
 % -det(e^A) = e^(Tr(A))
@@ -396,12 +396,20 @@ Now we want to define what is means to apply a function such as the exponential 
 % ...maybe that stuff should go into a "Matrix Calculus" chapter. Calculus is about continuous 
 % functions. in matrix calculus, these functions have matrices as inputs and outputs, I guess.
 
-
 % Why the Matrix Exponential is actually a MOTION
 % https://www.youtube.com/watch?v=-WkRsUjOuzY 
 % -explains an algorithm to compute it
 
 % sqrt
+
+% ToDo:
+% -define A^b for a matrix A and real number b. Start with the known definition of integer powers 
+%  of a matrix, the lesser known definition of n-th roots of matrices and then define exponentiation
+%  for rational exponents a/b in the obvious way, i.e. the a-th power of the b-th root of A.
+% -define a^B for arbitrary bases a using e^B together with the logarithm. ..or more directly via
+%  a power series. I think, both ways should aggree. If not, we may have a serious problem.
+
+% Q: Is it possible to meaningfully define an exponentiation operation A^B for 2 matrices A,B? It should be compatible with the existing exponentiation operations A^b for a scalar b and a^B for a scalar a when we define the "matrization" of a number a to be a*I where I is the identity matrix of appropriate size.
 
 \paragraph{$\star$ Functions of a Vector}
 We have seen that it is possible to define functions of a matrix via the Taylor series. Can we do something like that with vectors, too? Well, the Taylor series approach requires that we need a way to multiply the variable (repeatedly) by itself to form powers. For that, we need a multiplication to be defined. For vectors, we have seen various products. Can one of them be meaningfully iterated? The scalar product takes two vectors as input - but it produces a scalar as output, so that doesn't seem to work out. The cross product could look like a promising candidate. It takes two vectors as input and produces another vector as output. Unfortunately, it works only in 3D - but even there, it doesn't really help much because the cross product of a vector with itself will just produce the zero vector. I'm not aware of any meaningful way to define a \emph{vector valued} function of a vector similarly as we did for matrices. However, we will later in geometric algebra encounter the so called \emph{multivectors} of which the vectors form a subset. For these multivectors, it is indeed possible to define functions that return another multivector - just like we did for matrices. In this context, we will use the so called geometric product to multiply two these multivectors together. So, yeah, functions of (generalizations of) vectors can indeed be defined meaningfully but it needs a couple of more advanced preliminaries, so we won't pursue that any further at this stage.

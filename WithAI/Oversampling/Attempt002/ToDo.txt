@@ -317,3 +317,7 @@ lot.
 I'm skeptical of the "Perceptual weighting" idea. Does that make any sense? We are talking about a 
 frequency range that is typically between 18 and 22+ kHz or something. Or do you mean weighting the 
 frequency components _after_ they have aliased?
+
+It's actually quite a fitting coincidence that my first serious AI project is done with Claude and 
+has to do with (re)sampling. After all, I'm a DSP guy and Claude is named after Claude Shannon, the 
+Sampling Theorem guy. :-O 

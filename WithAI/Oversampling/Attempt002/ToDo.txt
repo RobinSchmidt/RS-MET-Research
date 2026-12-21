@@ -321,3 +321,31 @@ frequency components _after_ they have aliased?
 It's actually quite a fitting coincidence that my first serious AI project is done with Claude and 
 has to do with (re)sampling. After all, I'm a DSP guy and Claude is named after Claude Shannon, the 
 Sampling Theorem guy. :-O 
+
+----------------------------------------------------------------------------------------------------
+Idea for a realtime polyphase implementation:
+
+- I think, in order to implement a polyphase structure for realtime use, i.e. one that supports 
+  sample-by-sample processing, we need to merge the upsampling with the anti-imaging filter and 
+  merge the anti-aliasing filter with the downsampling.
+
+- The upsampler could have an API that takes in single samples at the base rate and produces blocks
+  of L samples at the oversampled rate like so:  void UpSampler::getSampleBlock(T in, T* out)
+  where "in" is the single input sample and "out" is the block of L output samples that is to be 
+  produced.
+
+- The downsampler could take in blocks of L samples at the oversampled rate and produce single 
+  samples at the base rate:  T DownSampler::getSample(T* in)  where "in" is the block of L input 
+  samples and the single output sample is returned in the return value.
+  
+- A getSample() method of an oversampled effect could then be implemented like this:
+  WaveShaperOverSampled::getSample(T in)
+  {
+    T tmp[L];   // Might be a member. Won't compile anyway unless L is known at compile time.
+    upsampler.getSampleBlock(in, tmp);
+    for(int i = 0; i < L; i++)
+      tmp[i] = waveshaper.getSample(tmp[i]);
+    return downSampler.getSample(tmp);
+  }
+
+- Maybe the upsampling, downsampling and intermal processing can be SIMDified.

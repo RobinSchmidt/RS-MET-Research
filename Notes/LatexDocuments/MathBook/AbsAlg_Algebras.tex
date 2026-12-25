@@ -131,7 +131,7 @@ Abstraction is best understood when we first see a bunch of concrete examples to
 
 
 \subsubsection{Complex Numbers}
-We are already used to the idea to think of complex numbers as points in the real $2D$ plane, i.e. to envision $\mathbb{C}$ as the vector space $\mathbb{R}^2$ with some additional structure. This "additional structure" is brought to us via definition of the product between two complex numbers. This is the new operation that was totally unheard of in the more frugal world of plain $\mathbb{R}^2$. We cannot (yet) multiply $2D$ vectors, let alone divide them or even do more crazy stuff like raising one to the power of another. All of these things and more will become possible thanks to a simple definition. Let's start from identifying two vectors $(a,b)$ and $(c,d)$ $\in \mathbb{R}^2$ with the complex numbers $a + \i b$  and $c + \i d$ respectively where $\i$ is defined by the property that $\i^2 = -1$. The goal is to find expressions for the two vector components of their product. Of course, we already know the result. They must be the real and imaginary part of the complex product. But for purposes of demonstrating the general approach, let's churn through the derivation step by step. When we have these expressions in hand, we have a product on $\mathbb{R}^2$. 
+We are already used to the idea to think of complex numbers as points in the real $2D$ plane, i.e. to envision $\mathbb{C}$ as the vector space $\mathbb{R}^2$ with some additional structure. This "additional structure" is brought to us via the definition of a product between two complex numbers. This is the new operation that was totally unheard of in the more frugal world of plain $\mathbb{R}^2$. We cannot (yet) multiply $2D$ vectors, let alone divide them or even do more crazy stuff like raising one to the power of another. All of these things and more will become possible thanks to a simple definition. Let's start from identifying two vectors $(a,b)$ and $(c,d)$ $\in \mathbb{R}^2$ with the complex numbers $a + \i b$  and $c + \i d$ respectively where $\i$ is defined by the property that $\i^2 = -1$. The goal is to find expressions for the two vector components of their product. Of course, we already know the result. They must be the real and imaginary part of the complex product. But for purposes of demonstrating the general approach, let's churn through the derivation step by step. When we have these expressions in hand, we have a product on $\mathbb{R}^2$. 
 
 \medskip
 \begin{tabular}{l l}
@@ -420,7 +420,7 @@ In a graded algebra, we are dealing with objects of different kinds that cannot 
 
 
 \subsection{Existence of Algebras}
-Having all of these possible classifications in place, we could now proceed to ask: "Which types of algebras are possible?". Could there be a $3D$ division algebra, for example? And that specific question is far from being contrived. A $3D$ division algebra was actually precisely the thing that Hamilton so desperately wanted to find. Instead, what he found were the quaternions which are $4D$. And there's a deeper reason for that: It turns out that a $3D$ division algebra is, in fact, provably impossible. If only Hamilton would have known this theorem, it would have saved him years (or even decades?) of futile and frustrating search. This shows that such theorems can be pretty useful indeed so in this section, we will list a couple of important theorems about what kinds of algebras are (im)possible. ...TBC...
+Having all of these possible classifications in place, we could now proceed to ask: "Which types of algebras are possible?" in the sense of: "Which features are compatible with one another?". Could there be a $3D$ division algebra, for example? And that specific question is far from being contrived. A $3D$ division algebra was actually precisely the thing that Hamilton so desperately wanted to find. Instead, what he found were the quaternions which are $4D$. And there's a deeper reason for that: It turns out that a $3D$ division algebra is, in fact, provably impossible. If only Hamilton would have known this theorem, it would have saved him years (or even decades?) of futile and frustrating search. This shows that such theorems can be pretty useful indeed so in this section, we will list a couple of important theorems about what kinds of algebras are (im)possible. ...TBC...
 
 % We now know that a $3D$ divison algebra is provably impossible (verify - maybe it's only impossible when we also require some other constraints?) ...TBC...
 
@@ -439,11 +439,12 @@ We have already seen a bunch of the more common $\mathbb{R}$-algebras in the sec
 
 
 \subsubsection{Hyperbolic Numbers}
-The complex product is not the only possible way to define a product between two vectors of $\mathbb{R}^2$. Another possibility is ...TBC...ToDo: introduce $j$ with $j^2 = 1, j \neq 1$, define hyperbolic numbers as $a + b j$, multiply out to obtain the formulas for the 2 parts of the number
+The complex product is not the only possible way to define a product between two vectors of $\mathbb{R}^2$. Another possibility is ...TBC...ToDo: introduce $j$ with $j^2 = 1, j \neq 1$, define hyperbolic numbers as $a + b j$, multiply out to obtain the formulas for the 2 parts of the number, explain how they can be used for automatic differentiation
 
 % The Other Numbers You’ve Never Heard Of (Hyperbolic Numbers)
 % https://www.youtube.com/watch?v=yzAkulZ8Ffo
 
+% Maybe mention extensions to higher derivatives like my threeal numbers. How could we call these systems in general? Differentiating numbers? Differentiative? Differentiator? Derivative numbers? Diffy numbers? The dual numbers would then just be diffy numbers of order 1.
 
 \subsubsection{Dual Numbers}
 There is yet a third way to define a product between two vectors of $\mathbb{R}^2$. ...TBC...ToDo: introduce $\varepsilon$ with $\varepsilon^2 = 0, \varepsilon \neq 0$, define dual numbers as $a + b \varepsilon$, multiply out to obtain the formulas for the 2 parts of the number
@@ -740,8 +741,8 @@ https://www.youtube.com/watch?v=ekHoYfT3rFI
  (A_{ij} x_i x_j)(e_i e_j) would be a product between a vector and a scalar
  -> Try to express the complex product and the cross product in that way.
  -> Could the matrix A be something akin to a Caley table?
- -> Compare that to hwo we actually implement the geometric product in code
- -> I think there, they Cayley tables that we create there determine a finite group in the sense
+ -> Compare that to how we actually implement the geometric product in code
+ -> I think there, the Cayley tables that we create there determine a finite group in the sense
     of group theory. It has 2^n elements where n is the dimension of the underlying space. It
     describes how the 2^n basis vectors behave under multiplication, so here, it would describe all
     the possible products e_i e_j. There, the result is always some other basis vector e_k. Is this
@@ -770,6 +771,9 @@ Table:              e1   e2          1   i
                e1   e1   e2       1  1   i
                e2   e2  -e1       i  i  -1
 
+This is the same table given in 2 different notations, i.e. e1 = 1, e2 = i. The e1,e2,... 
+notation is better for generalization. The 1,i notation is closer to what we already know from
+complex numbers.
   
 
 
@@ -804,9 +808,11 @@ https://www.youtube.com/watch?v=-k-Dnw0F3kc
 What If ab = -ba?
 https://www.youtube.com/watch?v=MXTINfRJeOg
 
-
 What Happens When Math Breaks? (Quaternions, Octonions, and Beyond)
 https://www.youtube.com/watch?v=ZKHfebkBI-k
+
+What Comes After Complex Numbers?
+https://www.youtube.com/watch?v=w6GecMrXUZg
 
 
 \end{comment}

@@ -1051,7 +1051,9 @@ x+y =\begin{cases}
  (x+(y-1))+1  & \qquad \text{if } y \neq 0 
 \end{cases}
 \end{equation}
-We could also express the second line as $x + y = s(x + p(y))$ using our successor function $s(x)$ and predecssor function $p(x)$. The important observation is that in an recursive implementation\footnote{TODO: link to the C++ implementation}, the addition function will call itself recursively but with a smaller second argument such that the recursion will eventually hit the base case where the second argument is zero.
+We could also express the second line as $x + y = s(x + p(y))$ using our successor function $s(x)$ and predecessor function $p(x)$. The important observation is that in an recursive implementation\footnote{TODO: link to the C++ implementation}, the addition function will call itself recursively but with a smaller second argument such that the recursion will eventually hit the base case where the second argument is zero.
+
+% Most presentations only give the implicit recursive rule. We made it explicit here by actually constructing a predecessor function
 
 \paragraph{Multiplication}
 To define multiplication of natural numbers, we observe that $x \cdot y$ can be seen as $y$ copies of $x$ added together which in turn can be seen as $y-1$ copies of $x$ added together plus another $x$. This works as long as $y-1$ is defined. For $y=0$, it isn't - but that is our base case in which $x \cdot y$ is just $x \cdot 0 = 0$. So, we can build the following recursively defined multiplication algorithm from what we already have:

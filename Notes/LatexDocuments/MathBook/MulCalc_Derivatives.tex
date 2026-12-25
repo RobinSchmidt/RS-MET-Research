@@ -123,7 +123,7 @@ The gradient vector and the Jacobian matrix are collections of first partial der
 		& \frac{\partial^2 f}{\partial x_n \partial x_n} (\mathbf{x})
 	\end{pmatrix}
 \end{equation}	
-Due to the symmetry of the partial derivatives when $f$ is twice continuously differentiable, the Hessian matrix is a symmetric matrix in this (typical) case. The Hessian of a function $f$ can also be formed as the Jacobian of its gradient. As usual, if things are clear from the context, we may suppress the index and argument and just write $\mathbf{H}$ for the Hessian. The Hessian can be used to formulate a quadratic (i.e. second order) approximation of a function $f$ as follows: Let $\mathbf{g}$ be the gradient and $\mathbf{H}$ be the Hessian of $f$ evaluated at $\mathbf{x}$. Then:
+Due to the symmetry of the partial derivatives when $f$ is twice continuously differentiable, the Hessian matrix is a symmetric matrix in this (typical) case. The Hessian of a scalar valued function $f$ can also be formed as the Jacobian of its gradient. As usual, if things are clear from the context, we may suppress the index and argument and just write $\mathbf{H}$ for the Hessian. The Hessian can be used to formulate a quadratic (i.e. second order) approximation of a function $f$ as follows: Let $\mathbf{g}$ be the gradient and $\mathbf{H}$ be the Hessian of $f$ evaluated at $\mathbf{x}$. Then:
 \begin{equation}
 \label{Eq:TaylorMultivariate2ndOrder}
  f(\mathbf{x + h}) \approx f(\mathbf{x}) + \mathbf{g^T h} + \frac{1}{2} \mathbf{h^T H h}
@@ -292,7 +292,7 @@ Whether such a condensed notation is really useful - I don't know. It requires u
 % https://en.wikipedia.org/wiki/Tensor_calculus#Gradient_vector
 
 %===================================================================================================
-\subsection{More Notation Terminology} 
+\subsection{More Notation and Terminology} 
 % Maybe move this section to somewhere else, i.e. below the "Composition" section
 
 

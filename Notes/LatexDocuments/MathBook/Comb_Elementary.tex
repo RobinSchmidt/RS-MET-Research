@@ -314,7 +314,7 @@ The recursive rule is $C(n,k) = C(n-1,k) + C(n,k-1)$ where I use the notation $C
 % https://en.wikipedia.org/wiki/Catalan_number
 % https://en.wikipedia.org/wiki/Catalan%27s_triangle
 
-% ToDo: explain where the parenthisation of an expression may matter - for example in evaluating a matrix a product, it may make a (big) difference in terms of computational cost. Give an example where it matters a lot. Maybe a scalar product of the form x^T A y where A = a b^T such that we have x^T a b^T y. Evaluating it like (x^T (a b^T)) y would be vastly more inefficient than x^T (a b^T) y, I think. I assume that x,y,a,b are column vectors. ...or maybe try to create an example with just 3 factors Maybe use col(1, 2, 3) * row(4, 5, 6) * col(7,8,9)  = A * B * C where by col(..) I mean a column vector and by row(..) I mean a row vector. Evaluating it from right to left A * (B*C) is just a scalar (via a scalar/inner product of B.C) B*C times a vector A whereas evaluating from left to right gives a matrix (via an outer product of A,B) times a vector. For larger vectors with higher dimension n, evalauating from left to right would scale like O(n^2) whereas evaluation from the right would scale like O(n)
+% ToDo: explain where the parenthisation of an expression may matter - for example in evaluating a matrix a product, it may make a (big) difference in terms of computational cost. Give an example where it matters a lot. Maybe a scalar product of the form x^T A y where A = a b^T such that we have x^T a b^T y. Evaluating it like (x^T (a b^T)) y would be vastly more inefficient than x^T (a b^T) y, I think. I assume that x,y,a,b are column vectors. ...or maybe try to create an example with just 3 factors Maybe use col(1, 2, 3) * row(4, 5, 6) * col(7,8,9)  = A * B * C where by col(..) I mean a column vector and by row(..) I mean a row vector. Evaluating it from right to left A * (B*C) is just a scalar (via a scalar/inner product of B.C) B*C times a vector A whereas evaluating from left to right gives a matrix (via an outer product of A,B) times a vector. For larger vectors with higher dimension n, evalauating from left to right would scale like O(n^2) whereas evaluation from the right would scale like O(n). Maybe write donw the matrices more generally A = (a_11, a_21, a_31)^T, B = (b_11, b_12, b_13), C = (c_11, c_21, c_31)^T. A and C are 3x1 column matrices and B is a 1x3 row matrix.
 
 % ToDo: Try to find an asymptotic growth formula. Is it exponential?
 % Wikipedia
@@ -393,6 +393,14 @@ The recursive rule is $C(n,k) = C(n-1,k) + C(n,k-1)$ where I use the notation $C
 
 %https://en.wikipedia.org/wiki/Dividing_a_circle_into_areas
 %https://oeis.org/A000127
+
+
+
+% Gorgeous visual proof of Cayley's gorgeous formula
+% https://www.youtube.com/watch?v=l36Aa1Hf5Zg
+% -The number of different possible trees with n nodes is given by n^{n-2}
+% -Here, the nodes are distinguishable such that the 3 possible 3-node trees
+%  1--2--3, 2--1--3, 1--3--2 count as different even though they have the same structure
 
 \begin{comment}
 
